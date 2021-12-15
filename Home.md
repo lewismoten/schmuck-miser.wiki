@@ -1,5 +1,18 @@
 Welcome to the schmuck-miser wiki!
 
+News recorded in Eastern Time. Weekend/Evening project.
+
+# 2021-12-15 01:38
+
+Moved interval logic for timer out of the UI and into the saga. Forked into a channel to emit current seconds/milliseconds of each minute. Listen for actions to close the channel when timer is no longer needed. 3.33 runs at roughly 200 times per minute. Now we can watch the playback of the timer with redux dev tools!
+
+```js
+yield all([ // magical
+    takeEvery(channel, onInterval),
+    takeEvery(closeActions, closeChannel),
+  ]);
+```
+
 # 2021-12-14 03:17
 
 Update 2FA to display better between landscape and portrait mode, as well as large displays hiding QR code. OTP Secret can be copied to the clipboard with a click of a button. Integration is now supported for password managers (such as 1Password) to fill out one-time passwords.
