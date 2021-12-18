@@ -2,6 +2,10 @@ Welcome to the schmuck-miser wiki!
 
 News recorded in Eastern Time. Weekend/Evening project.
 
+# 2021-12-18 01:56
+
+I've been out of coffee beans for about a week... anyhow, I worked on layering an icon component over top of the QR image to see if branding was possible without going through much trouble with the library that generates QR codes. It worked. I changed the timer for OTP tokens to avoid the squeezing once down to single digits. Site name and user are now pulled from the redux state. Front-end UI generates the QR code when secret changes during setup, now allowing redux dev tools to show the correct QR codes when jumping back in history, rather than lost forever. Translations have been added. Debating on wrapping up 2FA and moving onto the next big thing...
+
 # 2021-12-15 01:38
 
 Moved interval logic for timer out of the UI and into the saga. Forked into a channel to emit current seconds/milliseconds of each minute. Listen for actions to close the channel when timer is no longer needed. 3.33 runs at roughly 200 times per minute. Now we can watch the playback of the timer with redux dev tools!
