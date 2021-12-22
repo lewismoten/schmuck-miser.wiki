@@ -5,6 +5,16 @@ News recorded in Eastern Time. Weekend/Evening project.
 # 2021-12-21 22:18
 
 The repository structure now follows **GitFlow**. The project has been converted to **Typescript** on the `feature/typescript` branch. There are plenty of compile errors at the moment, but it's more reasonable to handle now, before the codebase becomes large. I need to configure my IDE to also perform linting on `.ts` and `.tsx` files and call out TypeScript compiler issues. Now that I have interfaces instead of PropTypes, I'm trying find the rite plugin/configuration to generate the PropTypes for runtime checks in the develop mode. Last, the babel configuration file has been split out into separate files for production and development with a common base configuration file.
+```typescript
+interface Props {
+  children: JSX.Element;
+}
+
+const Setup = ({ children }: Props): JSX.Element | null => {
+  const isSettingUp = useSelector(selectors.isSettingUp);
+  return isSettingUp ? children : null;
+};
+```
 
 # 2021-12-18 01:56
 
