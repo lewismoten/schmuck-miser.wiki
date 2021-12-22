@@ -2,6 +2,10 @@ Welcome to the schmuck-miser wiki!
 
 News recorded in Eastern Time. Weekend/Evening project.
 
+# 2021-12-21 22:18
+
+The repository structure now follows **GitFlow**. The project has been converted to **Typescript** on the `feature/typescript` branch. There are plenty of compile errors at the moment, but it's more reasonable to handle now, before the codebase becomes large. I need to configure my IDE to also perform linting on `.ts` and `.tsx` files and call out TypeScript compiler issues. Now that I have interfaces instead of PropTypes, I'm trying find the rite plugin/configuration to generate the PropTypes for runtime checks in the develop mode. Last, the babel configuration file has been split out into separate files for production and development with a common base configuration file.
+
 # 2021-12-18 01:56
 
 I've been out of coffee beans for about a week... anyhow, I worked on layering an icon component over top of the QR image to see if branding was possible without going through much trouble with the library that generates QR codes. It worked. I changed the timer for OTP tokens to avoid the squeezing once down to single digits. Site name and user are now pulled from the redux state. Front-end UI generates the QR code when secret changes during setup, now allowing redux dev tools to show the correct QR codes when jumping back in history, rather than lost forever. Translations have been added. Debating on wrapping up 2FA and moving onto the next big thing...
