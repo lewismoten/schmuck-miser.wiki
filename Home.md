@@ -2,6 +2,31 @@ Welcome to the schmuck-miser wiki!
 
 News recorded in Eastern Time. Weekend/Evening project.
 
+# 2012-12-22 23:15
+At this point I've switched over to VS Code 100% on the project. I'm having hiccups learning how some accelerator keys have been remapped for various actions (duplicate existing line, move lines up/down, etc.)
+
+I've been having a nightmare trying to work with @mui `Box` component and aligning text to the right for Farsi in `SelectLanguage` component. Typescript and SxProps has trouble if I specify `textAlign` or `direction`. Typescript also complains if I try to bypass `sx` and use `style` to setup the css styling. I know what works without typescript - I'm just scratching my head trying to understand what it wants via `SxProps<Theme>` to accomplish the same thing. For now I've commented out the alignment and will come back to it later...
+
+I'm currently in the middle of trying to create a shared interface between `OtpSettings/Setup` and `Theme/Theme`. Both components expect parameters with nullable children, and both can return null or an element - so why not hit two worms :bug: :bug: with one bird :bird: ... (3... 2... :boom: *ouch* 🖕  ) so the next problem is 
+
+> TS2306: File '/Users/lewismoten/dev/schmuck-miser/src/types/IHasChildren.ts' is not a module.
+
+It looks :eyes: like a module...
+```typescript
+export interface IHasChildren {
+  children: JSX.Element;
+}
+```
+I'm importing :truck: :package: it like a module ...
+```typescript
+import { IHasChildren } from '../../types/IHasChildren';
+
+const Theme = ({ children }: IHasChildren): NullableElement => {
+```
+🙄  apparently the new file wasn't saved 💾  .
+
+The fun continues...
+
 # 2021-12-21 22:18
 
 The repository structure now follows **GitFlow**. The project has been converted to **Typescript** on the `feature/typescript` branch. There are plenty of compile errors at the moment, but it's more reasonable to handle now, before the codebase becomes large. I need to configure my IDE to also perform linting on `.ts` and `.tsx` files and call out TypeScript compiler issues. Now that I have interfaces instead of PropTypes, I'm trying find the rite plugin/configuration to generate the PropTypes for runtime checks in the develop mode. Last, the babel configuration file has been split out into separate files for production and development with a common base configuration file.
