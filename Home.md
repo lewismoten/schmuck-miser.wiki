@@ -2,6 +2,9 @@ Welcome to the schmuck-miser wiki!
 
 News recorded in Eastern Time. Weekend/Evening project.
 
+# 2012-12-23 01:30
+Typescripting for localization 🌐  i18next Chunking plugin 🔌 ! Wow, that was quite an effort 🙇 . My custom loader is done - and a bit more robust. Reviewing various plugins used for i18next ts, I learned 👨‍🎓  a bit of what I had skipped out on and was able to add some custom options to it. Once typescripting is completed, The ChunkedBackend is going to become a plugin for i18next in its own separate npm package 📦  . Why not share 💕 ... the main reason for it is that I couldn't dynamically load localization files 📂  as needed when running off the local file system 🗄️ 🖥️  using a different library 📚 , so I just wrote my own backend to do dynamic imports ⏪ . Scales well without doing heavy lifting 🏋️  as more files are added over time.
+
 # 2012-12-22 23:15
 At this point I've switched over to VS Code 100% on the project. I'm having hiccups learning how some accelerator keys have been remapped for various actions (duplicate existing line, move lines up/down, etc.)
 
